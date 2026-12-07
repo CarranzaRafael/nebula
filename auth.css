@@ -1,0 +1,10 @@
+#app-shell[hidden], #auth-screen[hidden] { display: none; }
+.auth-screen { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: linear-gradient(135deg, #f7f1eb, #ebe8f5); }
+.auth-card { width: min(100%, 420px); padding: 34px; background: #fff; border: 1px solid #f0ece7; border-radius: 18px; box-shadow: 0 24px 60px rgba(95, 76, 59, .12); }
+.auth-brand { margin: 0 0 42px; }
+.auth-card h1 { font: 600 clamp(27px, 5vw, 34px) 'Playfair Display', serif; margin: 0 0 8px; }
+.auth-copy { color: #8d8880; margin: 0 0 22px; line-height: 1.5; }
+.auth-card label { margin: 16px 0; }
+.auth-card input { min-height: 48px; font-size: 16px; }
+.auth-error { min-height: 18px; margin: 12px 0 0; color: #b86f61; font-size: 12px; }
+@media (max-width: 480px) { .auth-screen { align-items: start; padding: 18px 14px; } .auth-card { padding: 26px 20px; margin-top: 8dvh; } .auth-brand { margin-bottom: 32px; } }

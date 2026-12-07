@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in [
+          '3666866070301@medicina.usac.edu.gt',
+          'rafaelcarrpin@gmail.com'
+        ];
+    }
+  }
+}

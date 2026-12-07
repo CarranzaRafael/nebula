@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f1eb" />
+    <meta name="description" content="Pedidos y stock para Nebula." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="responsive-overrides.css" />
+    <link rel="stylesheet" href="mobile.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <link rel="stylesheet" href="app-v2.css" />
+    <link rel="stylesheet" href="app-font.css" />
+    <link rel="stylesheet" href="app-v3.css" />
+    <link rel="stylesheet" href="app-v4.css" />
+    <title>Nebula · Pedidos y stock</title>
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-card"><div class="brand auth-brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Nebula<small>velas artesanales</small></span></div><p class="eyebrow">Espacio privado</p><h1 id="auth-title">Bienvenidos a Nebula</h1><p class="auth-copy">Inicia sesión para administrar pedidos e inventario.</p><form id="login-form"><label for="login-email">Correo electrónico<input id="login-email" name="email" type="email" autocomplete="username" required placeholder="tu@correo.com"></label><label for="login-password">Contraseña<input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label><button class="primary-button full" type="submit">Entrar a Nebula</button><p class="auth-error" id="auth-error" role="alert"></p></form></div>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="#home" data-page-link="home" aria-label="Nebula, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Nebula<small>velas artesanales</small></span></a>
+        <nav><button class="nav-item active" type="button" data-page-link="home"><span aria-hidden="true">⌂</span>Inicio</button><button class="nav-item" type="button" data-page-link="orders"><span aria-hidden="true">▣</span>Pedidos</button><button class="nav-item" type="button" data-page-link="inventory"><span aria-hidden="true">◫</span>Inventario</button></nav>
+        <div class="sidebar-footer"><button class="nav-item" id="install-help" type="button"><span aria-hidden="true">↥</span>Instalar en mi teléfono</button><button class="profile" type="button"><span class="avatar" id="user-avatar">RC</span><span><strong id="profile-name">Rafael</strong><small>Salir</small></span><span aria-hidden="true">•••</span></button></div>
+      </aside>
+
+      <main class="main-content">
+        <section class="app-page is-active" id="page-home" data-page="home">
+          <header class="topbar"><div><p class="eyebrow">Panel de Nebula</p><h1>Buenos días, <span id="user-greeting">Rafael</span> <span aria-hidden="true">✦</span></h1></div></header>
+          <section class="stats-grid" aria-label="Resumen del negocio"><article class="stat-card"><div class="stat-icon green">↗</div><p>Ventas del mes</p><strong id="monthly-sales">Q 0.00</strong><span class="trend up">Datos reales</span></article><article class="stat-card"><div class="stat-icon purple">▣</div><p>Pedidos activos</p><strong id="pending-count">0</strong><span class="trend neutral">Por atender</span></article><article class="stat-card"><div class="stat-icon orange">◒</div><p>Velas en stock</p><strong id="products-count">0</strong><span class="trend down">Existencias totales</span></article></section>
+          <div class="content-grid"><section class="panel orders-panel" aria-labelledby="orders-title"><div class="panel-heading"><div><h2 id="orders-title">Pedidos recientes</h2><p>Movimientos reales de tu tienda</p></div><button class="text-button" type="button" data-page-link="orders">Ver tablero <span aria-hidden="true">→</span></button></div><div class="order-list" id="recent-orders"></div></section><section class="panel stock-panel" aria-labelledby="stock-title"><div class="panel-heading"><div><h2 id="stock-title">Stock bajo</h2><p>Productos que necesitan atención</p></div><button class="text-button" id="go-inventory" type="button">Ver inventario <span aria-hidden="true">→</span></button></div><ul class="stock-list" id="low-stock-list"></ul><button class="outline-button" id="add-stock" type="button">+ Registrar entrada de stock</button></section></div>
+        </section>
+
+        <section class="app-page" id="page-orders" data-page="orders" hidden>
+          <header class="page-heading"><div><p class="eyebrow">Flujo de pedidos</p><h1>Pedidos</h1><p>Arréglalos por estado y mantén el ritmo.</p></div></header>
+          <div class="order-tabs" id="order-tabs" role="tablist" aria-label="Estados de pedidos"></div>
+          <section class="orders-board" id="orders-board" role="region" aria-label="Tablero de pedidos" tabindex="0"></section>
+        </section>
+
+        <section class="app-page" id="page-inventory" data-page="inventory" hidden>
+          <header class="page-heading inventory-heading"><div><p class="eyebrow">Catálogo y existencias</p><h1>Inventario</h1><p>Precios y cantidades de tus velas.</p></div><button class="primary-button" id="new-product" type="button"><span aria-hidden="true">+</span> Nuevo producto</button></header>
+          <section class="panel inventory-panel"><div class="inventory-table" id="inventory-list"></div></section>
+        </section>
+      </main>
+      <button class="floating-action" id="new-order" type="button" aria-label="Registrar nuevo pedido"><span aria-hidden="true">+</span><span>Nuevo pedido</span></button>
+    </div>
+
+    <dialog id="order-dialog" closedby="any" aria-labelledby="dialog-title"><form method="dialog" id="order-form"><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button><p class="eyebrow">Nuevo movimiento</p><h1 id="dialog-title">Registrar pedido</h1><label for="order-customer">Cliente<input id="order-customer" name="customer" required autocomplete="name" placeholder="Nombre del cliente" autofocus /></label><search class="product-search"><label for="product-search-input">Buscar vela</label><input id="product-search-input" type="search" placeholder="Escribe: galleta, santa..." autocomplete="off" /></search><fieldset><legend>Selecciona las velas con +</legend><div class="product-picker" id="product-picker"></div></fieldset><div class="order-total"><span>Total del pedido</span><strong id="order-total">Q 0.00</strong></div><button class="primary-button full" type="submit">Guardar pedido</button></form></dialog>
+    <dialog id="stock-dialog" closedby="any" aria-labelledby="stock-dialog-title"><form method="dialog" id="stock-form"><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button><p class="eyebrow">Inventario</p><h1 id="stock-dialog-title">Registrar entrada</h1><p class="dialog-copy">Suma unidades a una vela que ya existe.</p><label for="stock-product">Producto<select id="stock-product" name="product" required></select></label><label for="stock-quantity">Unidades<input id="stock-quantity" name="quantity" type="number" min="1" value="1" required inputmode="numeric"></label><button class="primary-button full" type="submit">Guardar entrada</button></form></dialog>
+    <dialog id="product-dialog" closedby="any" aria-labelledby="product-dialog-title"><form method="dialog" id="product-form"><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button><p class="eyebrow">Inventario</p><h1 id="product-dialog-title">Nuevo producto</h1><label for="product-name">Nombre<input id="product-name" name="name" required placeholder="Ej. ESTRELLA"></label><label for="product-emoji">Emoji<input id="product-emoji" name="emoji" required maxlength="4" placeholder="✨"></label><div class="form-grid"><label for="product-price">Precio<input id="product-price" name="price" type="number" min="0" step="0.01" required placeholder="15"></label><label for="product-stock">Stock inicial<input id="product-stock" name="stock" type="number" min="0" required placeholder="0"></label></div><button class="primary-button full" type="submit">Crear producto</button></form></dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
