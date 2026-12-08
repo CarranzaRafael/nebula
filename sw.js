@@ -1,4 +1,4 @@
-const CACHE = 'nebula-shell-v9';
+const CACHE = 'nebula-shell-v10';
 const ASSETS = ['./', './index.html', './styles.css', './responsive-overrides.css', './mobile.css', './auth.css', './app-v2.css', './app-font.css', './app-v3.css', './app-v4.css', './app-v5.css', './app.js', './manifest.json', './firestore.rules', './icons/icon-192.svg', './icons/icon-512.svg'];
 self.addEventListener('install', (event) => {
   self.skipWaiting();
