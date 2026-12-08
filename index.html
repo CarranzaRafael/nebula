@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="app-v3.css" />
     <link rel="stylesheet" href="app-v4.css" />
     <link rel="stylesheet" href="app-v5.css" />
+    <link rel="stylesheet" href="app-v6.css" />
     <title>Nebula · Pedidos y stock</title>
   </head>
   <body>
@@ -35,7 +36,7 @@
         <section class="app-page is-active" id="page-home" data-page="home">
           <header class="topbar"><div><p class="eyebrow">Panel de Nebula</p><h1>Buenos días, <span id="user-greeting">Rafael</span> <span aria-hidden="true">✦</span></h1></div></header>
           <section class="stats-grid" aria-label="Resumen del negocio"><article class="stat-card"><div class="stat-icon green">↗</div><p>Ventas del mes</p><strong id="monthly-sales">Q 0.00</strong><span class="trend up">Datos reales</span></article><article class="stat-card"><div class="stat-icon purple">▣</div><p>Pedidos activos</p><strong id="pending-count">0</strong><span class="trend neutral">Por atender</span></article><article class="stat-card"><div class="stat-icon orange">◒</div><p>Velas en stock</p><strong id="products-count">0</strong><span class="trend down">Existencias totales</span></article></section>
-          <div class="content-grid"><section class="panel orders-panel" aria-labelledby="orders-title"><div class="panel-heading"><div><h2 id="orders-title">Pedidos recientes</h2><p>Movimientos reales de tu tienda</p></div><button class="text-button" type="button" data-page-link="orders">Ver tablero <span aria-hidden="true">→</span></button></div><div class="order-list" id="recent-orders"></div></section><section class="panel stock-panel" aria-labelledby="stock-title"><div class="panel-heading"><div><h2 id="stock-title">Stock bajo</h2><p>Productos que necesitan atención</p></div><button class="text-button" id="go-inventory" type="button">Ver inventario <span aria-hidden="true">→</span></button></div><ul class="stock-list" id="low-stock-list"></ul><button class="outline-button" id="add-stock" type="button">+ Registrar entrada de stock</button></section></div>
+          <div class="content-grid"><section class="panel orders-panel" aria-labelledby="orders-title"><div class="panel-heading"><div><h2 id="orders-title">Pedidos recientes</h2><p>Movimientos reales de tu tienda</p></div><button class="text-button" type="button" data-page-link="orders">Ver tablero <span aria-hidden="true">→</span></button></div><div class="order-list" id="recent-orders"></div></section><section class="panel stock-panel" aria-labelledby="stock-title"><section class="shortage-section" aria-labelledby="shortage-title"><div class="panel-heading"><div><h2 id="shortage-title">Faltantes por producir</h2><p>Velas que hacen falta para pedidos activos</p></div><span class="shortage-total" id="shortage-total">0</span></div><div id="shortage-list"></div></section><div class="panel-heading"><div><h2 id="stock-title">Stock bajo</h2><p>Productos que necesitan atención</p></div><button class="text-button" id="go-inventory" type="button">Ver inventario <span aria-hidden="true">→</span></button></div><ul class="stock-list" id="low-stock-list"></ul><button class="outline-button" id="add-stock" type="button">+ Registrar entrada de stock</button></section></div>
         </section>
 
         <section class="app-page" id="page-orders" data-page="orders" hidden>
